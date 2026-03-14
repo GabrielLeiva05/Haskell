@@ -38,14 +38,56 @@ condicionAlumno puntaje
     | otherwise = Desaprobado
 
 -- D. Mezcla de colores: dado el porcentaje de dos colores primarios, obtener un color secundario (y sucesivos).
-data Color = Rojo Float | Amarillo Float | Azul Float | Naranja | Verde | Violeta  deriving Show
+data Color = Rojo Float | Amarillo Float | Azul Float | Naranja Float | Verde Float | Violeta Float deriving Show
 
 mezclaColores :: Color -> Color -> Color 
-mezclaColores (Rojo _) (Amarillo _)= Naranja  
-mezclaColores (Amarillo _) (Rojo _) = Naranja
-mezclaColores (Rojo _) (Azul _)= Violeta
-mezclaColores (Azul _) (Rojo _)= Violeta
-mezclaColores (Amarillo _) (Azul _) = Verde
-mezclaColores (Azul _) (Amarillo _) = Verde
+mezclaColores (Rojo p1) (Amarillo p2) = (Naranja (p1 + p2)) 
+mezclaColores (Amarillo p1) (Rojo p2) = (Naranja (p1 + p2))
+mezclaColores (Rojo p1) (Azul p2) = (Violeta (p1 + p2))
+mezclaColores (Azul p1) (Rojo p2) = (Violeta (p1 + p2))
+mezclaColores (Amarillo p1) (Azul p2) = (Verde (p1 + p2))
+mezclaColores (Azul p1) (Amarillo p2) = (Verde (p1 + p2))
 
+-- E. Clasificar personas por edad: | Menor: <13 | Adolescente: 13 a 17 | Adulto: 18 a 69 | Anciano: > 69
 
+data Persona = Menor | Adolescente | Adulto | Anciano deriving Show
+
+clasifPersonaEdad :: Int -> Persona
+clasifPersonaEdad edad
+    | edad < 13 = Menor
+    | conjuncion (edad >= 13) (edad < 18) = Adolescente
+    | conjuncion (edad >= 18) (edad <= 69) = Adulto
+    | otherwise = Anciano
+
+-- F. Clasificar personas (18 o más) por nivel de estudios: primarios, secundarios o superiores.
+
+data Estudios = Primarios | Secundarios | Superiores deriving Show
+
+clasifPersonaEstudios :: Int -> Estudios -> Estudios
+clasifPersonaEstudios edad estudios
+    | edad >= 18 = estudios
+    | otherwise = error "Menor de edad"
+
+-- G. Clasificar triángulos por lados: equilátero, isósceles, escaleno o “no es triángulo” (desigualdad triangular).
+
+data Triangulos = Equilatero Float Float Float | Isoceles Float Float Float | Escaleno Float Float Float deriving Show
+
+clasifTriangulos :: Float -> Float -> Float -> Triangulos
+clasifTriangulos lado1 lado2 lado3
+    | conjuncion (lado1 == lado2) (lado2 == lado3) = Equilatero lado1 lado2 lado3 
+    | disyuncion 
+        (conjuncion (lado1 == lado3) (lado3 /= lado2))
+        (disyuncion
+            (conjuncion (lado1 == lado2) (lado2 /= lado3)) 
+            (conjuncion (lado2 == lado3) (lado2 /= lado1))) = Isoceles lado1 lado2 lado3
+    | conjuncion (conjuncion (lado1 /= lado2) (lado2 /= lado3)) (lado1 /= lado3) = Escaleno lado1 lado2 lado3
+    | otherwise = error "No es un triangulo"
+
+-- H. Definir el tipo Figura (círculo, rectángulo, cuadrado) y area :: Figura->Float.
+
+data Figura = Circulo Float | Rectangulo Float Float | Cuadrado Float deriving Show
+
+areaFigura :: Figura -> Float
+areaFigura (Circulo radio) = pi * radio^2
+areaFigura (Rectangulo base altura) = base * altura
+areaFigura (Cuadrado lado) = lado * lado
