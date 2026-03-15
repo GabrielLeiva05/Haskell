@@ -88,3 +88,50 @@ promedio (x:xs) = suma/ fromIntegral longitud
                     where 
                     suma = x + sumaRecursiva xs
                     longitud = 1 + cantElementos xs
+
+-- Nivel Dificil
+
+-- Definir el tipo de dato Producto con atributos nombre, precio y stock y definir una funcion hayStock que indique si el producto tiene stock
+
+data Producto = Producto{
+    nombreProducto :: String
+    , precio :: Float
+    , stock :: Int
+} deriving Show
+
+hayStock :: Producto -> Bool
+hayStock (Producto _ _ stock)
+    | stock >= 1 = True
+    | otherwise = False
+
+-- Definir una funcion valorInventario que calcule el valor total del inventario
+
+valorInventario :: [Producto] -> Float
+valorInventario [] = 0
+valorInventario ((Producto _ precio _):xs)
+    | precio >= 0 = precio + valorInventario xs
+    | otherwise = valorInventario xs
+
+-- Definir una funcion productosCaros que devuelva los productos cuyo precio sea mayor al valor dado.
+productosCaros :: Float -> [Producto] -> [Producto]
+productosCaros _ [] = []
+productosCaros valor ((Producto nombreProducto precio stock):xs)
+    | precio > valor = [(Producto nombreProducto precio stock)] ++ productosCaros valor xs
+    | otherwise = productosCaros valor xs
+
+-- Definir el tipo de dato Forma con Circulo y Rectangulo y definir la funcion area
+data Forma = Circulo Float | Rectangulo Float Float
+
+area :: Forma -> Float
+area (Circulo radio) = pi*radio^2
+area (Rectangulo base altura) = base * altura
+
+-- Definir la funcion areaTotal que calcule el área total de una lista de formas.
+areaTotal :: [Forma] -> Float
+areaTotal [] = 0
+areaTotal ((Circulo radio): xs) = area (Circulo radio) + areaTotal xs
+areaTotal ((Rectangulo base altura): xs) = area (Rectangulo base altura) + areaTotal xs
+
+-- Enunciado integrador estilo parcial
+-- Definir el tipo de dato Alumno con argumentos: nombre, notas.
+-- Implementar la funcion promedioAlumno, aprobo, aprobados, mejorAlumno
