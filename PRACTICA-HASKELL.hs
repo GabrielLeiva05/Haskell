@@ -135,3 +135,30 @@ areaTotal ((Rectangulo base altura): xs) = area (Rectangulo base altura) + areaT
 -- Enunciado integrador estilo parcial
 -- Definir el tipo de dato Alumno con argumentos: nombre, notas.
 -- Implementar la funcion promedioAlumno, aprobo, aprobados, mejorAlumno
+
+data Alumno = Alumno {
+    nombreAlumno :: String
+    , notas :: [Float]
+} deriving Show
+
+-- Promedio alumnos
+promedioAlumno :: Fractional a => [a] -> a
+promedioAlumno (x:xs) = (x + sum xs) / fromIntegral (1 + length xs)
+
+obtenerPromedio :: Alumno -> Float
+obtenerPromedio a = (promedioAlumno.notas) a
+
+-- aprobo
+aproboAlumno :: Alumno -> Bool
+aproboAlumno a = (promedioAlumno.notas) a >= 6
+
+-- aprobados
+aprobados :: [Alumno] -> [Alumno]
+aprobados (x:xs)= filter aproboAlumno (x:xs)
+
+-- mejor alumno
+mejorAlumno :: [Alumno] -> Alumno
+mejorAlumno [a] = a
+mejorAlumno (a:b:xs)
+    | obtenerPromedio a >= obtenerPromedio b = mejorAlumno (a:xs)
+    | otherwise = mejorAlumno (b:xs)
