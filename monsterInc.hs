@@ -6,13 +6,13 @@ data Grito = Grito {
     onomatopeya :: String
     , intensidad :: Int
     , mojoCama :: Bool
-} deriving Show
+} deriving (Show, Eq)
 
 data Ninio = Ninio {
     nombre :: String
     , edad :: Int
     , altura :: Float
-} deriving Show
+} deriving (Show, Eq)
 
 -- Energía de un grito
 -- Obtener la energía que produce un grito, que se calcula como el nivel de terror por laintensidad al cuadrado (en caso que moje la cama), si no, 
@@ -69,3 +69,27 @@ sullivan ninio = Grito {
     , intensidad = 20 `div` (edad ninio)
     , mojoCama = edad ninio < 3
 }
+
+-- 
+
+type MonstruoMiedoso = Ninio -> Maybe Grito
+
+sullivanCobarde :: MonstruoMiedoso
+sullivanCobarde n
+    | edad n < 5 = Just (sullivan n)
+    | otherwise = Nothing
+--
+
+amplificar :: Int -> Grito -> Grito
+amplificar x g = Grito {
+   onomatopeya = onomatopeya g
+   , intensidad = x * intensidad g
+   , mojoCama = mojoCama g
+}
+
+duplicarIntensidad :: Grito -> Grito
+duplicarIntensidad = amplificar 2
+
+triplicarIntensidad :: Grito -> Grito
+triplicarIntensidad = amplificar 3
+
