@@ -70,7 +70,9 @@ sullivan ninio = Grito {
     , mojoCama = edad ninio < 3
 }
 
--- 
+-- Definir el tipo MonstruoMiedoso como una función que recibe un Nino y devuelve Maybe Grito.
+-- Una vez definido el tipo, implementar un monstruo (función) llamado sullivanCobarde que solo asuste a niños menores de 5 años. 
+-- Si el niño tiene 5 años o más, el monstruo no produce grito.
 
 type MonstruoMiedoso = Ninio -> Maybe Grito
 
@@ -78,7 +80,8 @@ sullivanCobarde :: MonstruoMiedoso
 sullivanCobarde n
     | edad n < 5 = Just (sullivan n)
     | otherwise = Nothing
---
+-- Implementar una función amplificar que  reciba un entero (factor) y un Grito, y devuelva un nuevo grito cuya intensidad sea la original multiplicada por ese factor.
+-- Luego, utilizando aplicación parcial, definir dos funciones especializadas llamadas duplicarIntensidad y triplicarIntensidad.
 
 amplificar :: Int -> Grito -> Grito
 amplificar x g = Grito {
@@ -93,3 +96,10 @@ duplicarIntensidad = amplificar 2
 triplicarIntensidad :: Grito -> Grito
 triplicarIntensidad = amplificar 3
 
+-- Implementar la función pam, que  reciba una lista de funciones y un valor, y devuelva la lista de resultados de aplicar cada función al valor recibido. 
+-- La función debe ser polimórfica, de modo que funcione tanto con funciones numéricas como con monstruos.
+-- Una vez implementada, utilizarla para obtener los gritos que producen sullivan, randall y chuckNorris cuando asustan al mismo niño. También verificar que funciona con funciones
+-- numéricas como (*2), (*3) y (^2).
+
+pam :: [a -> b] -> a -> [b]
+pam fs x = map (\f -> f x) fs
