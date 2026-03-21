@@ -119,3 +119,21 @@ posicionEnLista subLista lista@(y:ys)
 -- 2
 -- 3 ghci> buscaCrucigrama 'c' 1 7 ["ocaso","acabado", "ocupado"]
 -- 4 ["acabado","ocupado"]
+
+posicionString :: Char -> String -> Int
+posicionString _ [] = -1
+posicionString c (x:xs)
+    | c == x = 0
+    | otherwise = 1 + posicionString c xs
+
+-- estaEnString :: Char -> String -> Bool
+-- estaEnString c [] = False
+-- estaEnString c (x:xs)
+--    | c == x = True
+--    | otherwise = estaEnString c xs
+
+buscaCrucigrama :: Char -> Int -> Int -> [String] -> [String]
+buscaCrucigrama _ _ _ [] = []
+buscaCrucigrama c val1 val2 (x:xs)
+    | posicionString c x >= val1 && posicionString c x <= val2 && longitud x == val2 = x : buscaCrucigrama c val1 val2 xs
+    | otherwise = buscaCrucigrama c val1 val2 xs
