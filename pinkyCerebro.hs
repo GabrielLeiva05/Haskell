@@ -18,8 +18,8 @@ data Animal = Animal {
     , capacidades :: [String] 
 } deriving Show
 
-inteligenciaSuperior :: Animal -> Animal
-inteligenciaSuperior a = a {ci = (ci a)+ 1}
+inteligenciaSuperior :: Animal -> Int-> Animal
+inteligenciaSuperior a n = a {ci = (ci a)+ n}
 
 pinkificar :: Animal -> Animal
 pinkificar a = a {capacidades = []}
