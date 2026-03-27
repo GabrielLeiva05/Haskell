@@ -98,19 +98,33 @@ validarMedicion (Medicion _ _ temp hum viento) =
 -- con la medición “más confiable”: definir y justificar un criterio (por ejemplo, la que tenga
 -- menos motivos de datos sospechosos; si empatan, quedarse con la primera o la última).
 
-masConfiable :: Medicion -> Medicion -> Medicion
-masConfiable m1 m2
-    | problemas m1 > problemas m2 = m2
-    | otherwise = m1
+masConfiable :: [Medicion] -> Medicion
+masConfiable [m] = m
+masConfiable (m1:m2:ms)
+    | problemas m1 > problemas m2 = masConfiable (m2:ms)
+    | otherwise = masConfiable (m1:ms)
     where
         problemas = length.motivos.validarMedicion 
 
+buscarIguales :: Medicion -> [Medicion] -> [Medicion]
+buscarIguales _ [] = []
+buscarIguales _ [m] = [m]
+buscarIguales m (m1:ms)
+    | mismoGrupo m m1 = m1 : buscarIguales m ms
+    | otherwise = buscarIguales m ms
+    where
+    mismoGrupo a b =
+        idE (estacion a) == idE (estacion b) &&
+        timeStamp a == timeStamp b
+
+verificarIDTimestamp :: [Medicion] -> [Medicion]
+verificarIDTimestamp [] = []
+verificarIDTimestamp (m:ms) = m : buscarIguales m ms
 
 eliminarDuplicados :: [Medicion] -> [Medicion]
 eliminarDuplicados [] = []
-eliminarDuplicados (x1:x2:xs)
-    | idE (estacion x1) == idE (estacion x2) && timeStamp x1 == timeStamp x2 = [masConfiable x1 x2] ++ eliminarDuplicados xs
-    | otherwise = eliminarDuplicados [x2]++xs
+eliminarDuplicados [x] = [x]
+eliminarDuplicados listaMediciones@(x1:x2:xs) = [masConfiable (verificarIDTimestamp (listaMediciones))] ++ eliminarDuplicados xs
 
 -- E. Definir el tipo Regla como una función que recibe una Medicion y devuelve un resultado (severidad+motivos). Implementar al menos tres reglas:
 -- Regla de calor: sube la severidad según temperatura y humedad (por ejemplo: si temp≥40 y
@@ -187,5 +201,5 @@ data ItemReporte = ItemReporte {
 
 type Reporte = [ItemReporte]
 
-generarReporte :: [Medicion] -> Reporte
+--generarReporte :: [Medicion] -> Reporte
 
