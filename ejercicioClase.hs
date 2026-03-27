@@ -1,7 +1,7 @@
 data Mision = Mision {
     dificultad :: Int
     , recompensa :: Int
-    , objetoEspecial :: Bool
+    , objetoEspecial :: String
 } deriving (Show, Eq)
 
 data Personaje = Personaje{
@@ -9,7 +9,6 @@ data Personaje = Personaje{
     , habilidades :: [String]
     , energia :: Int
     , inventarioObjetos :: [String]
-    , misionesPosibles :: [Mision]
 } deriving Show
 
 data Agencia = Agencia {
@@ -18,28 +17,28 @@ data Agencia = Agencia {
 } deriving Show
 
 escapar :: Mision
-escapar = (Mision 75 45 True)
+escapar = (Mision 75 45 "Zanahoria")
 
 jugar :: Mision
-jugar = (Mision 43 78 True)
+jugar = (Mision 43 78 "MIP MIP")
 
 dormir :: Mision
-dormir = (Mision 50 99 False)
+dormir = (Mision 50 99 "MIP MIP")
 
 cocinar :: Mision
-cocinar = (Mision 87 12 True)
+cocinar = (Mision 87 12 "Patnalon para tiendas")
 
 bugsBunny :: Personaje
-bugsBunny = (Personaje "bugsBunny" ["Astucia", "Gracia"] 100 ["Zanahoria", "Zanahoria"] [escapar])
+bugsBunny = (Personaje "bugsBunny" ["Astucia", "Gracia"] 100 ["Zanahoria", "Zanahoria"])
 
 lolaBunny :: Personaje
-lolaBunny = (Personaje "lolaBunny" ["Gracia", "Charlatana", "Amor"] 100 ["Zanahoria", "Zanahoria"] [escapar])
+lolaBunny = (Personaje "lolaBunny" ["Gracia", "Charlatana", "Amor"] 100 ["Zanahoria", "Zanahoria"])
 
 lucas :: Personaje
-lucas = (Personaje "lucas" ["Gracia", "Resolutivo"] 80 ["Pantalon para tiendas", "Pantalon para tiendas"] [escapar])
+lucas = (Personaje "lucas" ["Gracia", "Resolutivo"] 80 ["Pantalon para tiendas", "Pantalon para tiendas"])
 
 correcaminos :: Personaje
-correcaminos = (Personaje "correcaminos" ["Rapidez", "Resolutivo"] 100 ["MIP MIP", "MIP MIP"][escapar])
+correcaminos = (Personaje "correcaminos" ["Rapidez", "Resolutivo"] 100 ["MIP MIP", "MIP MIP"])
 
 agenciaAcme :: Agencia
 agenciaAcme = (Agencia [escapar, jugar, dormir, cocinar] [bugsBunny, lolaBunny, lucas, correcaminos])
@@ -58,18 +57,26 @@ buscarPersonaje s a = case existePersonaje s (personaje a) of
     Just x -> Just x
 
 -- Implementar una funcion puedeRealizar :: Personaje -> Mision -> Bool
-existeMision :: Mision -> [Mision] -> Maybe Mision
-existeMision _ [] = Nothing
-existeMision m (x:xs)
-    | m == x = Just x
-    | otherwise = existeMision m xs
+coincideMision :: Mision -> [String] -> Bool
+coincideMision _ [] = False
+coincideMision m (x:xs)
+    | (objetoEspecial m) == x = True
+    | otherwise = coincideMision m xs
 
 puedeRealizar :: Personaje -> Mision -> Bool
-puedeRealizar p m = case existeMision m (misionesPosibles p) of
-    Nothing -> False
-    Just x -> True
+puedeRealizar p m = case coincideMision m (inventarioObjetos p) of
+    False -> False
+    True -> True
 
 -- IMplementar una funcion aptosParaMision :: Mision -> Agencia -> [String] utilizando funciones de orden superior, composicion y aplicacion parcial
-aptosParaMision :: Mision -> Agencia -> [String]
-aptosParaMision 
 
+aptosParaMision :: Mision -> Agencia -> [String]
+aptosParaMision m= map nombre . filter (\x -> puedeRealizar x m) . personaje
+
+-- Implementar una función recompensaTotalPosible :: Personaje -> [Mision] -> Int sin usar funciones predefinidas de procesamiento de listas.
+
+recompensaTotalPosible :: Personaje -> [Mision] -> Int
+recompensaTotalPosible _ [] = 0
+recompensaTotalPosible p (m:ms)
+    | puedeRealizar p m = recompensa m + recompensaTotalPosible p ms
+    | otherwise = recompensaTotalPosible p ms
